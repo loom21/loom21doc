@@ -830,6 +830,7 @@ Custom Fields let you add your own data fields to every product in your catalog 
    - **Required** — whether the field must be filled in before saving a product.
    - **Default Value** — an optional pre-filled value.
    - **Show on storefront** — buyers see the field on the product's page in your online store (e.g. Material, Size). Fields with it off never leave loom21. The list marks the shown ones in its **Storefront** column.
+   - **Use as a store filter** — appears when **Show on storefront** is on. With the Market theme, shoppers can filter products by this field. Up to 5 fields can be store filters.
 3. Use the **drag handle** (the grip icon on the left) to reorder fields — this controls the order they appear on the product form.
 4. Use the **toggle switch** to activate or deactivate a field without deleting it. Inactive fields are hidden on product forms but their data is preserved.
 5. Click the **edit** or **delete** icons to modify or remove a field definition.

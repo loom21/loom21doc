@@ -37,6 +37,7 @@ How many storefronts you can have depends on your plan:
 | **Buyer email language** | English or Bulgarian. Sets the language of the receipt email **and of the store's own texts** (buttons, checkout). Write your pages and posts in the same language. |
 | **Contact form** / **Commission form** | Off by default. Turn on to let visitors write to you from the store. |
 | **Send messages to** | Where messages are emailed. Empty = your support email. |
+| **Show brands in the store** | Shows each product's brand and adds a brand filter (Market theme). Off by default. |
 
 ---
 
@@ -61,6 +62,17 @@ Products don't appear until you publish them.
 - **Categories:** Settings → Categories → **Address on storefronts (slug)**. Filled from the name if empty.
 - **Custom fields:** Settings → Custom fields → open a field → **Show on storefront** to show it on product pages (for example size or year).
 
+### Filters for your shop (Market theme)
+
+With the **Market** theme, shoppers can narrow your products by category, price and availability, plus:
+
+- **Your own attributes**, such as size, colour or material: Settings → Custom fields → open the field → turn on **Show on storefront**, then **Use as a store filter**. Up to 5 fields can be store filters.
+- **Brand:** turn on **Show brands in the store** in **General**. Uses the brand set on each product.
+
+Filters appear in a sidebar on computers and behind a **Filters** button on phones. A filtered page has its own address, so shoppers can share it; search engines index only the unfiltered pages. Shoppers can also choose 24 or 48 products per page.
+
+**Quick add:** in Market, a product card has an **Add** button that puts one in the cart without opening the product. It appears on products that have a price above 0 and can be bought now.
+
 ---
 
 ## 4. Payments & shipping
@@ -80,7 +92,13 @@ Before you open the store, make a real €1 test order by Lightning and by card.
 
 ### Theme
 
-Pick a theme card: **Default** or **Gallery** (made for art and handmade work). A private theme made for you appears here too, marked **Private**.
+Pick a theme card:
+
+- **Default**: simple and clean, for any shop.
+- **Gallery**: for art and handmade work.
+- **Market**: for shops with many products. Search in the header, your categories as tiles on the front page, filters, product cards with a stock badge, and quick add to cart.
+
+A private theme made for you appears here too, marked **Private**.
 
 **Theme settings:**
 
@@ -89,13 +107,17 @@ Pick a theme card: **Default** or **Gallery** (made for art and handmade work). 
 | **Accent colour** | All plans |
 | **Colours**: light or dark as the device, or always light | All plans |
 | **Fonts**: Classic / Modern | Starter |
-| **Picture shape**: Square, Portrait 4:5, Portrait 3:4 (Gallery) | Starter |
+| **Picture shape**: Square, Portrait 4:5, Portrait 3:4 (Gallery, Market) | Starter |
 | **Product cards**: Plain, Mat, Bordered (Gallery) | Starter |
 | **Paper texture** (Gallery) | Starter |
+| **Product grid**: Compact / Comfortable (Market) | Starter |
+| **Prices in sats on product cards** (Market) | Starter |
 
 On Free you can try the Starter settings in **Preview**, but they aren't saved. **Preview** opens your store with the unsaved look in a new tab for 15 minutes (save the storefront once first). **Reset to theme defaults** undoes your changes.
 
 ### Front page
+
+In **Market**, the front page starts with your store's name and search engine description, then your categories as tiles, new products and products available now. The hero picture, tagline and spotlights below are used by Default and Gallery, not by Market; the hero link shows as a short line under the name.
 
 - **Hero picture:** the large picture at the top. JPEG, PNG or WebP up to 10 MB; at least 2560 px wide looks best. Saved as soon as it uploads.
 - **Tagline:** a short line under it (up to 300 characters, 3 lines).
