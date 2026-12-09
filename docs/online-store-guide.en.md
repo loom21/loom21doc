@@ -117,7 +117,7 @@ On Free you can try the Starter settings in **Preview**, but they aren't saved. 
 
 ### Front page
 
-In **Market**, the front page starts with your store's name and search engine description, then your categories as tiles, new products and products available now. The hero picture, tagline and spotlights below are used by Default and Gallery, not by Market; the hero link shows as a short line under the name.
+Every theme uses the hero picture, tagline, hero link and spotlights below; each shows only when you've set it. In **Market** they're shorter, so your products stay near the top: the hero picture sits beside your tagline with the hero link as a button, or the tagline and button show as a slim band if there's no picture. Up to 3 spotlights follow, then your categories as tiles, new products and products available now. With none of these set, a Market front page starts with the categories.
 
 - **Hero picture:** the large picture at the top. JPEG, PNG or WebP up to 10 MB; at least 2560 px wide looks best. Saved as soon as it uploads.
 - **Tagline:** a short line under it (up to 300 characters, 3 lines).
