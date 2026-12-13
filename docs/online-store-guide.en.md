@@ -84,6 +84,8 @@ Filters appear in a sidebar on computers and behind a **Filters** button on phon
 
 **Shipping methods:** press **Add shipping method** for each option: **Name**, **Price** (flat, before VAT) and **Needs an address** (untick for pick-up). Each shipping method appears as a line on the invoice.
 
+**Prices in sats** appear next to your prices only when the store takes Bitcoin (Lightning or on-chain is ticked) and **Hide bitcoin prices** is off in Settings → General. A card-only store shows no sats anywhere. Hiding sats doesn't stop Bitcoin payments: to refuse Bitcoin, untick Lightning and on-chain.
+
 Before you open the store, make a real €1 test order by Lightning and by card.
 
 ---
@@ -98,7 +100,7 @@ Pick a theme card:
 - **Gallery**: for art and handmade work.
 - **Market**: for shops with many products. Search in the header, your categories as tiles on the front page, filters, product cards with a stock badge, and quick add to cart.
 
-A private theme made for you appears here too, marked **Private**.
+A private theme made for you appears here too, marked **Private**. **See it live** on a theme card opens a demo store in that theme, so you can browse a full catalogue before you choose.
 
 **Theme settings:**
 
@@ -111,7 +113,7 @@ A private theme made for you appears here too, marked **Private**.
 | **Product cards**: Plain, Mat, Bordered (Gallery) | Starter |
 | **Paper texture** (Gallery) | Starter |
 | **Product grid**: Compact / Comfortable (Market) | Starter |
-| **Prices in sats on product cards** (Market) | Starter |
+| **Prices in sats on product cards** (Market; only when the store takes Bitcoin, see section 4) | Starter |
 
 On Free you can try the Starter settings in **Preview**, but they aren't saved. **Preview** opens your store with the unsaved look in a new tab for 15 minutes (save the storefront once first). **Reset to theme defaults** undoes your changes.
 
