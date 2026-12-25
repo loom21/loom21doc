@@ -39,6 +39,25 @@ How many storefronts you can have depends on your plan:
 | **Send messages to** | Where messages are emailed. Empty = your support email. |
 | **Show brands in the store** | Shows each product's brand and adds a brand filter (Market theme). Off by default. |
 
+<!-- NOT LIVE YET: checkout reminders (needs CheckoutReminders.sql and the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line.
+
+### Checkout reminders (Growth and up)
+
+When a buyer starts an order and doesn't finish it, the store can send them **one** email with a link back to their cart.
+
+1. In **General**, turn on **Offer checkout reminders**.
+2. Choose when to send it: 1, 2, 6 or 24 hours after the checkout was started.
+3. Press **Save**.
+
+- **Only buyers who ask:** the checkout shows an unticked box, "Email me a reminder if I don't finish this order". Anyone who doesn't tick it gets nothing.
+- The email comes in your store's name and lists the items without prices. Replies go to your support email. The cart link works for 7 days, and prices and stock are checked again.
+- A buyer gets at most one reminder in 30 days, and none if they have paid in the meantime. Every email has an unsubscribe link.
+- Buy button orders get no reminders.
+- Under the setting you see how many reminders were sent in the last 30 days, how many orders came back, and their value.
+- Describe the reminders in your privacy policy. The starter template under **Pages** already has a paragraph; if your page is older, add it.
+
+END NOT LIVE YET -->
+
 ---
 
 ## 3. Catalog & stock
@@ -62,6 +81,16 @@ Products don't appear until you publish them.
 - **Categories:** Settings → Categories → **Address on storefronts (slug)**. Filled from the name if empty.
 - **Custom fields:** Settings → Custom fields → open a field → **Show on storefront** to show it on product pages (for example size or year).
 
+### Sizes and colours (products with variants)
+
+When you sell the same thing in several sizes, colours or materials, make it one product with **variants**: up to 3 options and 100 variants. Each variant has its own price, stock and code, and can have its own photos. Available on every plan.
+
+1. Open the product and click **Add variants**. Enter the options (such as Size and Colour) and this product's value for each. Think about which options you need: they can be renamed later, but not added or removed.
+2. On the **Variants** tab, add the other values, click **Generate combinations**, fill in the prices and click **Save variants**.
+3. Publish the product as usual. Its variants are published with it.
+
+**What the shopper sees:** one tile for the product, with "from …" when prices differ. On the product page they choose a size and colour, and the price, availability and photos follow. Sold-out combinations are shown but can't be chosen. A variant without a sale price can't be bought.
+
 ### Filters for your shop (Market theme)
 
 With the **Market** theme, shoppers can narrow your products by category, price and availability, plus:
@@ -71,7 +100,13 @@ With the **Market** theme, shoppers can narrow your products by category, price 
 
 Filters appear in a sidebar on computers and behind a **Filters** button on phones. A filtered page has its own address, so shoppers can share it; search engines index only the unfiltered pages. Shoppers can also choose 24 or 48 products per page.
 
-**Quick add:** in Market, a product card has an **Add** button that puts one in the cart without opening the product. It appears on products that have a price above 0 and can be bought now.
+<!-- NOT LIVE YET: store filters on variant options (needs the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line.
+
+**Products with sizes or colours:** name the option exactly like your filter field (for example Size or Colour). Shoppers who filter by M or Green then also find the products that come in M or Green.
+
+END NOT LIVE YET -->
+
+**Quick add:** in Market, a product card has an **Add** button that puts one in the cart without opening the product. It appears on products that have a price above 0 and can be bought now. Products with variants don't have it: the shopper chooses a size or colour on the product page first.
 
 ---
 
@@ -79,12 +114,62 @@ Filters appear in a sidebar on computers and behind a **Filters** button on phon
 
 **Payment methods:** tick the ways buyers can pay and drag them into order. Only providers you have turned on in your payment provider settings appear; if none are on, press **Set one up**.
 
-- **Bitcoin (Lightning, on-chain):** the buyer pays from a QR code right on your store's page. Settles instantly to your own wallet, no chargebacks.
+- **Bitcoin (Lightning, on-chain):** the buyer pays from a QR code right on your store's page. It goes to your own wallet, with no chargebacks. Lightning is confirmed at once; an on-chain payment waits for a Bitcoin confirmation, and until then the buyer sees that it was received.
 - **Card:** the buyer is sent to a secure Loom21 payment page.
+- **Cash on delivery:** the buyer pays the courier. See below.
 
-**Shipping methods:** press **Add shipping method** for each option: **Name**, **Price** (flat, before VAT) and **Needs an address** (untick for pick-up). Each shipping method appears as a line on the invoice.
+**Shipping methods:** press **Add shipping method** for each option: **Name**, **Price** (flat, before VAT), **Needs an address** (untick for pick-up) and **Allow cash on delivery**. Each shipping method appears as a line on the invoice.
+
+### Cash on delivery
+
+The buyer orders online and pays the courier when the parcel arrives.
+
+1. In **Settings → Payment Providers**, open **Cash on delivery**. Set a fee if you charge one (and the service it is invoiced as), a minimum and maximum order, whether a phone number is needed, and instructions for the buyer. Turn on **Enabled** and save.
+2. In the store's **Payments & shipping**, tick **Cash on delivery** under the payment methods.
+3. Tick **Allow cash on delivery** on each shipping method you use for such parcels. With no such method, buyers won't see it.
+
+A cash-on-delivery order is confirmed at once: the invoice is issued and the stock taken before you have the money. For what to do when the courier pays you or returns the parcel, see section 11. The Buy button doesn't offer cash on delivery.
+
+### Prices in sats
 
 **Prices in sats** appear next to your prices only when the store takes Bitcoin (Lightning or on-chain is ticked) and **Hide bitcoin prices** is off in Settings → General. A card-only store shows no sats anywhere. Hiding sats doesn't stop Bitcoin payments: to refuse Bitcoin, untick Lightning and on-chain.
+
+<!-- NOT LIVE YET: store promo codes (needs PromoCodes.sql and the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line.
+
+### Promo codes
+
+Buyers type a promo code in the cart to get a discount or free delivery. The codes are under **Online store → Promo codes**; click **New promo code**:
+
+| Field | What it does |
+|---|---|
+| **Code** | 3–50 letters, digits, `-` or `_`. Buyers can type it in any case. **Generate** suggests one. |
+| **Type** | **Percentage**, **Fixed amount** (before VAT) or **Free delivery**. |
+| **Minimum order** | The products' total before VAT. Empty = no minimum. |
+| **Storefront** | One storefront or **All storefronts**. |
+| **Currency** | For a fixed amount or a minimum order. The code works only in storefronts that sell in this currency. |
+| **Valid from** / **Valid until** | Optional. |
+| **Maximum uses** / **Maximum per buyer** | Optional. Buyers are recognised by their email. |
+
+- One code per order. The discount comes after price lists and quantity prices, and covers the products only, not the delivery or the cash-on-delivery fee.
+- An open checkout holds one use until it is paid or runs out, so "the first 50" never becomes 51.
+- Once a code has been used, its code, type and value can't change and it can't be deleted. Turn it off with **Active**.
+- A code can't make an order free: something must be left to pay.
+- The discount and the code show on the sale, the invoice and the buyer's receipt.
+- The Free plan allows 3 active codes; paid plans have no limit.
+- The Buy button has no field for a code.
+- **Forget a buyer's email** (below the list): loom21 doesn't keep the email, only a fingerprint of it for the per-buyer limit. If a buyer asks to be forgotten, clear it here.
+
+END NOT LIVE YET -->
+
+<!-- NOT LIVE YET: couriers (feature/couriers, not merged). Once it is in production, delete this line and the "END NOT LIVE YET" line.
+
+### Delivery with Econt and Speedy (Starter and up)
+
+Connect your own Econt or Speedy business account in **Settings → Couriers**, and your store delivers to offices, lockers and addresses at the courier's prices. You create the waybill and print the label from the sale, and loom21 tracks the parcel. Step by step: [Delivery with Econt and Speedy](couriers-guide.en.md).
+
+END NOT LIVE YET -->
+
+### Test it first
 
 Before you open the store, make a real €1 test order by Lightning and by card.
 
@@ -160,7 +245,7 @@ Write the questions in your store's language. Resetting to the default questions
 
 ### Your inbox
 
-If you turned on the contact or commission form, messages arrive under **Messages** and by email (reply-to is the visitor). **Reply** opens your email app and marks the message replied. Filter by Inbox, New, Replied, Archived, Spam. Loom21 never emails visitors itself, except the buyer's receipt.
+If you turned on the contact or commission form, messages arrive under **Messages** and by email (reply-to is the visitor). **Reply** opens your email app and marks the message replied. Filter by Inbox, New, Replied, Archived, Spam. Loom21 never emails visitors itself, except buyers about their own order.
 
 Spam is deleted after 30 days, other messages after 24 months.
 
@@ -214,23 +299,38 @@ You don't need this section for a store at `…loom21.shop` or your own domain. 
 - **Publishable key:** lets a website read your catalogue and take orders. **Roll key** replaces it: "Keep the old key working for 24 hours" for a planned change, "Stop the old key now" if it leaked. Don't **Revoke** it without a new key: the store stops working.
 - **Allowed websites:** the addresses (https://, no path) of your own websites that may use the key. Your Loom21 addresses are added automatically.
 - **Server secret:** for a store server you run yourself. Copy it when it's shown; it isn't shown again.
-- **Buy button:** **Generate a Buy button** gives you a snippet to paste into any website. Also from the product's **Storefront** tab → **Buy button for your website**.
+- **Buy button:** **Generate a Buy button** gives you a snippet to paste into any website. Also from the product's **Storefront** tab → **Buy button for your website**. For a product with variants, make a button for one variant: the button can't sell the product as a whole.
 
 ---
 
 ## 11. Running the store
 
-- **Orders:** a paid order becomes an issued invoice with the **Storefront** badge in Sales, and stock goes down. If a buyer paid after their reservation ran out, the sale says "Paid after the stock reservation expired — check stock for this order."
+- **Orders:** a paid order (or a confirmed cash-on-delivery one) becomes an issued invoice with the **Storefront** badge in Sales, and stock goes down. If a buyer paid after their reservation ran out, the sale says "Paid after the stock reservation expired — check stock for this order."
 - **Receipt:** the buyer gets a receipt email in the store's language.
-- **Plan limits:** paid store orders count toward your monthly order limit. A paused account takes no new orders.
+- **Plan limits:** paid and cash-on-delivery store orders count toward your monthly order limit. A paused account takes no new orders.
 - **Close temporarily:** untick **Enabled** in General.
 - **Export:** **Export JSON** on the storefront list downloads all your store data: settings, pages, shipping, paid orders, messages, posts, spotlights. It's your data; take it anytime.
 - "Powered by Loom21" appears at the bottom of the store.
+
+### Cash-on-delivery orders
+
+The sale shows the **Amount to collect** and a **Copy waybill details** button for your courier's form. While it waits for the cash, its payment status is **Awaiting cash on delivery**. Then open the sale's **⋮** menu:
+
+| What happened | Choose | Result |
+|---|---|---|
+| The courier paid you the cash | **Cash collected** | The sale is paid. |
+| The buyer refused the parcel | **Parcel refused** | The invoice is annulled (or a credit note is issued) and the goods go back into stock. |
+| The parcel came back to you | **Parcel returned** | The same. |
+| You cancel the order before shipping it | **Cancel order** | The same. |
+
+If the sale says "Paid online after cash on delivery was chosen", don't collect cash: ask the courier to remove the cash-on-delivery amount from the waybill.
 
 ## Before you open: checklist
 
 - [ ] Products published, with photos, prices and public descriptions
 - [ ] Payment methods ticked; €1 test paid by Lightning and by card
+- [ ] Every variant has a sale price (if you sell sizes or colours)
+- [ ] Cash on delivery allowed on the right shipping methods (if you offer it)
 - [ ] Shipping methods and prices
 - [ ] Legal pages written and checked; Shipping page in your store's language
 - [ ] Theme, hero picture, tagline, logo
