@@ -35,6 +35,7 @@
         <li><a href="#storefront-publish">Publishing Products</a></li>
         <li><a href="#buy-button">The Buy Button</a></li>
         <li><a href="#storefront-orders">Storefront Orders</a></li>
+        <li><a href="#storefront-cod">Cash on Delivery in Your Store</a></li>
       </ul>
     </li>
     <li>
@@ -46,6 +47,7 @@
         <li><a href="#credit-notes">Credit Notes</a></li>
         <li><a href="#annul-invoice">Annulling an Invoice</a></li>
         <li><a href="#overpayments">Overpayments and Refunds</a></li>
+        <li><a href="#cod-orders">Cash on Delivery Orders</a></li>
         <li><a href="#import-invoices">Moving From Another Program (Import Invoices)</a></li>
         <li><a href="#country-rules">Invoicing Rules and Your Country</a></li>
       </ul>
@@ -68,6 +70,7 @@
         <li><a href="#lightning-wallet">Lightning address</a></li>
         <li><a href="#speed-wallet">Speed Wallet</a></li>
         <li><a href="#lnbits">LNBits</a></li>
+        <li><a href="#cash-on-delivery">Cash on Delivery</a></li>
         <li><a href="#product-settings">Product Settings</a></li>
         <li><a href="#product-categories">Product Categories</a></li>
         <li><a href="#measures">Measures</a></li>
@@ -78,7 +81,11 @@
       </ul>
     </li>
     <li><a href="#accounts">Accounts</a></li>
-    <li><a href="#products-services">Products and Services</a></li>
+    <li><a href="#products-services">Products and Services</a>
+      <ul>
+        <li><a href="#product-variants">Products With Variants (Size, Colour)</a></li>
+      </ul>
+    </li>
     <li><a href="#inventory">Inventory</a></li>
     <li><a href="#stores">Stores</a></li>
     <li><a href="#deliveries">Delivery Orders</a></li>
@@ -200,21 +207,21 @@ A payment link is a unique URL you can share with customers to accept payments f
 
 ## Storefronts and the Buy Button <a id="storefronts"></a>
 
-A **storefront** lets your own website sell your products through loom21. You publish the products you want to sell, and the website shows them and takes orders and payments. Prices, stock and payments stay in loom21: every order is a normal sale, numbered when it is paid, and its stock comes off the storefront's store.
+A **storefront** lets your own website sell your products through loom21. You publish the products you want to sell, and the website shows them and takes orders and payments. Prices, stock and payments stay in loom21: every order is a normal sale, numbered when it is paid (or confirmed for [cash on delivery](#storefront-cod)), and its stock comes off the storefront's store.
 
-The easiest way to use one is the **[Buy button](#buy-button)**: one line of HTML you paste into any website (WordPress, Webflow, Squarespace, plain HTML), with no developer needed. A developer can also use the storefront's key to build a whole shop on the loom21 Storefront API.
+The easiest way to use one is the **[Buy button](#buy-button)**: one line of HTML you paste into any website (WordPress, Webflow, Squarespace, plain HTML), with no developer needed. Every storefront also comes with a ready-made **online store** at its own address (`yourname.loom21.shop`), with themes, pages, a journal and your own domain: see the [online store guide](https://github.com/loom21/loom21doc/blob/main/docs/online-store-guide.en.md). A developer can also use the storefront's key to build a whole shop on the loom21 Storefront API.
 
 How many storefronts you can have depends on your plan: 1 on Free and Starter, 3 on Growth, 10 on Pro. Only Administrators manage storefronts.
 
 ### Setting Up a Storefront <a id="storefront-setup"></a>
 
 1. Make sure at least one payment provider is set up (see [Settings](#settings)), so buyers can pay.
-2. Go to **Settings → Storefronts** and click **New storefront**. At your plan's limit the button is **Upgrade for more storefronts** instead.
-3. Fill in the tabs (below) and click **Save**. The storefront gets its **publishable key** when it is first saved.
+2. Go to **Online store** in the main menu and click **New storefront**. At your plan's limit the button is **Upgrade for more storefronts** instead.
+3. Fill in the sections (below) and click **Save**. The storefront gets its **publishable key** when it is first saved.
 4. [Publish the products](#storefront-publish) you want to sell.
-5. On the **Developer** tab, add your website under **Allowed websites**, then click **Generate a Buy button**.
+5. In the **Developer** section, add your website under **Allowed websites**, then click **Generate a Buy button**.
 
-The Storefronts page shows each storefront as a card: on or off, its store, payment and shipping methods, allowed websites and key. Click **Open** to change it.
+The Online store page shows each storefront as a card: on or off, its store, payment and shipping methods, allowed websites and key. Click **Open** to change it.
 
 **General**
 - **Name** — shown to buyers by your website.
@@ -233,7 +240,7 @@ The Storefronts page shows each storefront as a card: on or off, its store, paym
 
 **Payments & shipping**
 - **Payment methods** — buyers are offered the ticked ones, in this order (use the arrows to change it). Only the providers enabled in your payment settings are listed.
-- **Shipping methods** — each with a **Name**, a flat **Price** before VAT and **Needs an address**. The chosen one is added to the invoice as a line. When you have shipping methods, buyers of goods must choose one; leave the list empty if you don't ship.
+- **Shipping methods** — each with a **Name**, a flat **Price** before VAT and **Needs an address**. Tick **Allow cash on delivery** on the ones you use for [cash on delivery](#storefront-cod). The chosen one is added to the invoice as a line. When you have shipping methods, buyers of goods must choose one; leave the list empty if you don't ship.
 
 **Look & SEO** and **Pages** are for a full online store built on the storefront (the search-engine title and description, accent colour, social links, footer text, and pages such as terms, privacy and returns). The Buy button doesn't use them. The starter page texts are a starting point, not legal advice: have them checked before you rely on them.
 
@@ -251,6 +258,8 @@ The Storefronts page shows each storefront as a card: on or off, its store, paym
 
 Only published products and services can be seen and ordered on your storefronts. Publish one on its **Storefront** tab (see [Products and Services](#products-services)), or tick several in the Products or Services list and click **Publish to storefront**. Custom fields show on a storefront only when **Show on storefront** is on (see [Custom Fields](#custom-fields)).
 
+A [product with variants](#product-variants) is published as a whole, with all its variants. A variant without a sale price can't be bought.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### The Buy Button <a id="buy-button"></a>
@@ -267,6 +276,8 @@ The Buy button sells one product on any website. Your buyer clicks it, enters th
 
 The dialog warns you about anything that would stop the button working: the product isn't published (with a **Publish** button), the storefront has no allowed websites or no working key, or it is turned off.
 
+**Products with variants:** a Buy button sells one variant, for example the T-shirt in M / Black. Open the dialog from the storefront's Developer tab and search for the variant. If you [add variants](#product-variants) to a product that already has a Buy button on your website, replace the button's snippet with one for a variant: the old button points to the whole product and can't sell it.
+
 **If the button doesn't appear on your website,** the website is almost always missing from **Allowed websites** on the storefront's Developer tab. The browser's console says exactly which address to add. "Powered by Loom21" shows under the checkout on every plan.
 
 ![Buy button dialog](https://raw.githubusercontent.com/loom21/loom21doc/main/images/buy-button-dialog-light.png)
@@ -278,10 +289,47 @@ The dialog warns you about anything that would stop the button working: the prod
 - **Before it is paid,** a storefront order belongs to the buyer's checkout: it isn't in your sales list or reports, and you can't change it.
 - **When it is paid,** it becomes a normal issued sale: it gets the next invoice number, its stock comes off the storefront's store, and the buyer is matched to a customer by email (or added as a new one). It counts toward your plan's orders like any other sale.
 - On the sale screen it has a **Storefront** badge next to its number.
+- **With [cash on delivery](#cod-orders)** the order is issued as soon as the buyer confirms it, before the money arrives.
 - **Paid after its reservation ran out:** the payment is still accepted, and the sale shows "Paid after the stock reservation expired — check stock for this order", because the stock may have been sold in the meantime.
 - If the buyer doesn't pay in time, the checkout ends and its stock is released.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Cash on Delivery in Your Store <a id="storefront-cod"></a>
+
+With **cash on delivery** (наложен платеж) the buyer places the order in your online store and pays the courier when the parcel arrives. It is offered at your online store's checkout only: not by the Buy button, and never on sales you make yourself or on payment links.
+
+**To offer it:**
+1. Turn it on for your account in [Cash on Delivery](#cash-on-delivery) settings.
+2. Open **Online store**, then your storefront, and go to **Payments & shipping**.
+3. Under **Payment methods**, tick **Cash on delivery**. You can offer it alone, or beside online methods.
+4. Under **Shipping methods**, turn on **Allow cash on delivery** for each method you'll send cash-on-delivery parcels with (a courier, not pickup, for example). New shipping methods start with it off.
+5. Click **Save**.
+
+- When cash on delivery is off for your account, the storefront doesn't list it and shows **Enable in Payment Settings** instead. An account that takes only Bitcoin never offers it.
+- When it is ticked but no shipping method allows it, the page warns "No shipping method allows cash on delivery, so buyers won't see it."
+- Buyers see it only for orders that meet your rules: an allowed shipping method, a phone number (if you require one), and the order total within your minimum and maximum. The fee is added to their total.
+
+<!-- SCREENSHOT TODO: Cash on delivery on a storefront's shipping methods.
+![Cash on delivery on a storefront's shipping methods](https://raw.githubusercontent.com/loom21/loom21doc/main/images/cod-shipping.png) -->
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- NOT LIVE YET: store promo codes (needs PromoCodes.sql and the deploy) and checkout reminders (needs CheckoutReminders.sql and the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line.
+
+### Promo Codes in Your Store <a id="storefront-promo-codes"></a>
+
+Buyers type a promo code in your online store to get a discount or free delivery. You make the codes in **Online store → Promo codes** (Administrators only): a percentage, a fixed amount before VAT, or free delivery, with an optional minimum order, dates and limit on uses. The discount covers the products, not the delivery, and shows on the invoice. Free allows 3 active codes, paid plans any number. The codes on [payment links](#payment-links) are separate. In detail: the [online store guide](https://github.com/loom21/loom21doc/blob/main/docs/online-store-guide.en.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Checkout Reminders <a id="storefront-reminders"></a>
+
+On Growth and up, your online store can send one email to a buyer who started an order and didn't finish it, with a link back to their cart. Only buyers who ticked "Email me a reminder if I don't finish this order" get it. Turn it on in the storefront, under **General → Checkout reminders**. In detail: the [online store guide](https://github.com/loom21/loom21doc/blob/main/docs/online-store-guide.en.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+END NOT LIVE YET -->
 
 
 ## Sales<a id="sales"></a>
@@ -458,6 +506,42 @@ Loom21 doesn't send refunds. Give the money back yourself, then press **Record r
 ![Overpaid invoice](https://raw.githubusercontent.com/loom21/loom21doc/main/images/overpaid-banner-light.png)
 
 ![Record refund dialog](https://raw.githubusercontent.com/loom21/loom21doc/main/images/record-refund-dialog-light.png)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Cash on Delivery Orders <a id="cod-orders"></a>
+
+When a buyer chooses [cash on delivery](#storefront-cod) in your online store, the order is confirmed at once, before any money arrives:
+- it is issued with the next invoice number;
+- its stock comes off the storefront's store;
+- the buyer becomes a customer (matched by email) and it counts toward your plan's orders.
+
+You get an email and a notification, and the buyer gets an order confirmation with the amount to pay on delivery and your instructions.
+
+**On the sale screen** the order has a **Cash on delivery** chip next to its number. While the courier still has to collect the cash, it shows:
+- **Amount to collect** — the invoice total the courier collects, the cash-on-delivery fee included (the fee before VAT is shown beside it).
+- **Copy waybill details** — copies the buyer's name, phone, address, city and postcode, the cash-on-delivery amount, the order number and the number of items, ready to paste into your courier's waybill form.
+
+**When you hear from the courier,** open the **⋮** menu:
+1. **Cash collected** — the courier paid the cash out to you. The sale becomes paid and the payment is recorded (it counts in your [Dashboard](#dashboard) revenue). The stock isn't touched: it was taken when the order was confirmed. **Set as Paid** on such an order does the same.
+2. **Parcel refused**, **Parcel returned** or **Cancel order** (cancelled before you shipped it) — the cash never came. Loom21 first asks you to confirm how much stock goes back and to which store, then corrects the invoice:
+   - while the invoice can still be [annulled](#annul-invoice) (unpaid, no credit notes, issued this month), it is **annulled**;
+   - otherwise a [credit note](#credit-notes) is issued **for the whole invoice**.
+
+   Either way, the goods go back to the store the order was taken from, once (the fee and shipping lines are services, so nothing goes back for them). The order still counts toward your plan's orders.
+
+**Payment status** in the Sales list and its filter:
+- **Awaiting cash on delivery** — confirmed and shipped (or about to be), the courier hasn't paid the cash out yet.
+- **Not collected** — refused, returned or cancelled: the invoice was annulled or credited and the stock is back.
+
+Annulling the invoice yourself (**Annul invoice**) or crediting it in full (**Create credit note**) also marks the order **Not collected**. A partial credit note leaves it awaiting, with a lower amount to collect.
+
+**Cash collected** needs the right to set sales as paid. **Parcel refused**, **Parcel returned** and **Cancel order** also need the right to annul invoices or to issue credit notes, whichever the invoice needs, so they don't show for users without it. See [Accounts](#accounts).
+
+**"Paid online after cash on delivery was chosen"** — the buyer started an online payment, then chose cash on delivery, and paid online anyway. The order is paid and its stock isn't taken twice. Don't collect cash: tell the courier to remove the cash-on-delivery amount from the waybill. If the courier already collected it, give the money back.
+
+<!-- SCREENSHOT TODO: Cash on delivery order.
+![Cash on delivery order](https://raw.githubusercontent.com/loom21/loom21doc/main/images/cod-sale-order.png) -->
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -726,6 +810,26 @@ Receive Lightning payments straight into your own wallet, through its **Lightnin
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+### Cash on Delivery<a id="cash-on-delivery"></a>
+Let buyers in your online store pay the courier when the parcel arrives (наложен платеж). Cash is collected by your courier and paid out to you: loom21 never handles the money. There are no keys or accounts to connect.
+
+1. Go to **Settings → Payment Providers** and click the pencil on **Cash on delivery**.
+2. Fill in the dialog (below) and turn on **Enabled**. Until it is on, your settings are saved but cash on delivery isn't offered.
+3. Click **Save**, then [offer it on your storefront](#storefront-cod).
+
+- **Cash on delivery fee (before VAT)** — added to the buyer's order. 0 = no fee.
+- **Fee is invoiced as** — one of your services: the fee is a line of that service on the invoice, with VAT like your other lines. Required when the fee is above 0. If you have no services yet, **Add one** opens [Services](#products-services).
+- **Minimum order** / **Maximum order** — optional. They compare with the order total with VAT, before the fee, so the fee never pushes an order over your maximum. Empty = no limit.
+- **Require phone number** — on by default: the courier needs it. Buyers without a phone number can't choose cash on delivery.
+- **Instructions for the buyer** — up to 500 characters, shown at checkout and in the buyer's order confirmation (for example "Check the parcel before you pay"). Write them in your store's language.
+
+Cash on delivery is never the **Default** payment provider, and it is never offered on your own sales or payment links: use **Set as Paid** when a customer pays you in cash. It is for your [online store](#storefront-cod) only.
+
+<!-- SCREENSHOT TODO: Cash on delivery settings.
+![Cash on delivery settings](https://raw.githubusercontent.com/loom21/loom21doc/main/images/cod-settings.png) -->
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Product Settings<a id="product-settings"></a>
 
 The **Product Settings** section (found under Settings in the sidebar) groups several configuration pages that control how your products are organized, described, and priced. Use the sub-navigation to switch between:
@@ -829,7 +933,7 @@ Custom Fields let you add your own data fields to every product in your catalog 
    - **Data Type** — choose from Text, Number, Decimal, Yes/No, or Date.
    - **Required** — whether the field must be filled in before saving a product.
    - **Default Value** — an optional pre-filled value.
-   - **Show on storefront** — buyers see the field on the product's page in your online store (e.g. Material, Size). Fields with it off never leave loom21. The list marks the shown ones in its **Storefront** column.
+   - **Show on storefront** — buyers see the field on the product's page in your online store (e.g. Material, Size). Fields with it off never leave loom21. The list marks the shown ones in its **Storefront** column. On a [product with variants](#product-variants), a field shown on the storefront has one value for the whole product, so a field can't be turned on while variants have their own values for it.
    - **Use as a store filter** — appears when **Show on storefront** is on. With the Market theme, shoppers can filter products by this field. Up to 5 fields can be store filters.
 3. Use the **drag handle** (the grip icon on the left) to reorder fields — this controls the order they appear on the product form.
 4. Use the **toggle switch** to activate or deactivate a field without deleting it. Inactive fields are hidden on product forms but their data is preserved.
@@ -865,9 +969,11 @@ In addition, you can set **customer-specific price overrides** directly on a pro
    - **Min Qty** — the minimum quantity the customer must order to get this price (leave blank for "any quantity").
    - **Price** — the sale price for this product in this list.
    - **Discount %** — an optional percentage discount applied on top of the price.
-   - **Formula** — an advanced option that lets you enter a mathematical expression to calculate the price automatically (e.g. `BasePrice * 0.85` to always apply a 15% reduction). Available variables: `BasePrice`, `Quantity`, and any custom fields you have defined.
+   - **Formula** — an advanced option that lets you enter a mathematical expression to calculate the price automatically (e.g. `BasePrice * 0.85` to always apply a 15% reduction). Available variables: `BasePrice` (the price you entered), `Quantity`, and any custom fields you have defined, by their **Field Name**. You can also use functions, such as `Round(BasePrice * 0.9, 2)`. A mistyped formula, or one that gives a price below 0, isn't saved. If a product has no value for a custom field in the formula, it gets the price without the formula.
 4. Click **Add Tier**. You can add multiple tiers for the same product with different minimum quantities to create volume-based pricing steps.
 5. Use the **edit** and **delete** icons on each tier row to modify or remove them.
+
+For a [product with variants](#product-variants), the search finds its variants one by one. To give all of them the same price at once, use the [product's Pricing tab](#variant-prices) instead.
 
 #### Activating or Deactivating a Price List
 
@@ -888,7 +994,7 @@ Products, services, customers and suppliers can be exported to a spreadsheet and
 **Where:**
 - **Export** — on the Products, Services, Customers or Suppliers screen, open **Export** and choose **Export Excel**, **Export CSV** or **Export JSON**.
 - **Import** — the **Import** button on the same screen.
-- **Empty templates** — **Settings → Product Settings → Import Templates**, or **Import template (Excel)** in a screen's Export menu. The templates include your [custom fields](#custom-fields).
+- **Empty templates** — **Settings → Product Settings → Import Templates**, or **Import template (Excel)** in a screen's Export menu. The templates include your [custom fields](#custom-fields). The products template also has an **Example** sheet with a [product with variants](#import-variants).
 - **Past invoices** from another program have their own template and import: see [Moving From Another Program](#import-invoices).
 
 #### Adding new records
@@ -948,9 +1054,30 @@ Fix them in the file and import it again. Files can be up to 10 MB and 10,000 ro
 | `Note` | No | Internal note |
 | `Image` | No | URL to a product image |
 | `Discontinued` | No | `TRUE` or `FALSE` |
+| `ParentCode` | Variants only | The `Code` of the product the variant belongs to. See [below](#import-variants) |
+| `Option1Name`, `Option2Name`, `Option3Name` | Products with variants only | What the variants differ in, e.g. `Size` and `Colour` (up to 40 characters) |
+| `Option1Value`, `Option2Value`, `Option3Value` | Variants only | The variant's values, e.g. `M` and `Black` (up to 60 characters) |
 | *your custom fields* | Depends | One column per [custom field](#custom-fields), named after its label. A required field must be filled in when its column is in the file. A field with a format must match it |
 
-> Services use the same columns as products. Names are matched without regard to capital letters.
+> Services use the same columns as products, except the ones for variants. Names are matched without regard to capital letters.
+
+#### Importing products with variants<a id="import-variants"></a>
+
+A [product with variants](#product-variants) is one row for the product and one row for each variant. This T-shirt has two options and three variants:
+
+| `Name` | `Code` | `Category` | `PriceSale` | `ParentCode` | `Option1Name` | `Option1Value` | `Option2Name` | `Option2Value` |
+|---|---|---|---|---|---|---|---|---|
+| T-shirt | TSHIRT | Clothing | | | Size | | Colour | |
+| | TSHIRT-M-W | | 20 | TSHIRT | | M | | White |
+| | TSHIRT-M-B | | 20 | TSHIRT | | M | | Black |
+| | TSHIRT-L-B | | 22 | TSHIRT | | L | | Black |
+
+- **The product's row** has the option names, and no price: the prices are on the variants.
+- **A variant's row** has the product's `Code` as its `ParentCode`, and a value for each option. It needs no name: it gets the product's, with its values ("T-shirt — M / White").
+- The rows can be in any order, and a file can add variants to a product with variants that you already have.
+- **Category, brand, model, measure, supplier** and the custom fields shown on your storefront come from the product's row. Leave them empty on the variants. An export repeats them there, which is fine; to change one, change it on the product's row.
+- A normal product you already have can't be turned into one with variants by an import. Use **Add variants** on its screen.
+- In an export, a variant whose product has no code of its own has `#` and the product's Id as its `ParentCode`. Leave it as it is.
 
 #### Customers & Suppliers columns
 
@@ -1029,7 +1156,7 @@ How many users you can invite depends on your plan.
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Products and Services <a id="products-services"></a>
-The Products list lets you search by name or code, filter by Category, Measure, Brand, and Model (selecting a Brand enables the Model filter), and import or export your catalog as Excel, CSV or JSON (see [Import and Export](#import-templates)). The table shows each product's main photo, name, code, abbreviation, measure, category, barcode, delivery price, sale price, and creation date.
+The Products list lets you search by name or code, filter by Category, Measure, Brand, and Model (selecting a Brand enables the Model filter), and import or export your catalog as Excel, CSV or JSON (see [Import and Export](#import-templates)). The table shows each product's main photo, name, code, abbreviation, measure, category, barcode, delivery price, sale price, and creation date. A [product with variants](#product-variants) is one row; click the arrow next to its name to see its variants, or use the **Variants** filter to list only the products that have them.
 
 ![Products list](https://raw.githubusercontent.com/loom21/loom21doc/main/images/product-list-light.PNG)
 
@@ -1094,6 +1221,65 @@ Each product also has a **Pricing** tab that lets you view and manage how this s
 
 ![Product Pricing](https://raw.githubusercontent.com/loom21/loom21doc/main/images/product-pricing.png)
 
+A product with variants has a different Pricing tab, for all its variants at once: see [Prices for all variants](#variant-prices).
+
+### Products With Variants (Size, Colour)<a id="product-variants"></a>
+
+When you sell the same thing in several sizes, colours or materials, make it one product with **variants** instead of many separate products. A T-shirt in 4 sizes and 2 colours is one product with 8 variants.
+
+- **The product** holds what the variants share: name, category, brand, model, measure, photos, public description and storefront publishing.
+- **Each variant** has its own stock, code, barcode, QR code, prices and note, and can have its own photos.
+- **You sell the variants, never the product itself.** On sales, deliveries and stock adjustments you pick a variant by its full name, such as "T-shirt — M / Black".
+- A product can have up to **3 options** (such as Size, Colour and Material) and **100 variants**. Services can't have variants.
+
+#### Adding variants
+
+1. Create the product as usual and save it, or open one you already have.
+2. Click **Add variants** at the top. If you have unsaved changes, save them first.
+3. Enter each **Option** (e.g. Size) and **This product's value** (e.g. M). Click **Add option** for another one, such as Colour.
+4. Click **Add variants**.
+
+The product you started from becomes the first variant, and keeps its stock, sales, deliveries, prices and photos. A new product with the same name now holds it, and takes over its address in your online store.
+
+> **This can't be undone.** You can rename options later, but not add or remove them while the product has variants, so enter all the options you need at the start.
+
+#### The Variants tab
+
+**To add more variants**, type the new values under **Options** (press Enter after each), then click **Generate combinations**. It adds every combination that is missing, and tells you first how many that is. Existing variants are never changed or deleted. Don't sell one of the combinations? Delete that variant on its own page, or tick **Discontinued**.
+
+**To rename** an option, change its name and click **Save option names**. To rename a value, double-click it. Invoices you already issued keep the old name.
+
+**The table** has a row for each variant, where you can fill in its **Code**, **Barcode**, **Sale Price**, **Delivery Price** and **Discontinued**:
+- To set the same price on many, type it above the table and click **Apply to all**, or **Fill empty prices** to set only those without one.
+- Click **Save variants** to save. Changed rows are marked until you do.
+- **Stock** is shown for each store. Change it in [Inventory](#inventory) or with a delivery, like any product's.
+- Click the photo to add photos to a variant. A variant without photos uses the product's.
+
+Click a variant's name to open its own page, with everything else you can set on it. What it shares with the others can't be changed there: click **Edit group**.
+
+<!-- SCREENSHOT TODO: the Variants tab of a T-shirt in sizes and colours.
+![Variants tab](https://raw.githubusercontent.com/loom21/loom21doc/main/images/product-variants-light.png) -->
+
+#### Prices for all variants (Pricing tab)<a id="variant-prices"></a>
+
+The normal sale prices are in the Variants tab. The product's **Pricing** tab sets special prices on all the variants at once:
+- **Price lists** — click **Add price** next to a [price list](#price-lists), and enter the price or a formula, with a minimum quantity if it is for larger orders.
+- **Customer prices** — click **Add individual price** for one customer's own price.
+
+Editing or deleting a price here does it for all the variants. To give one variant a price of its own, open that variant and use its Pricing tab. The product's tab then shows the lowest and highest price, and the mark **Different** on each thing that isn't the same for all of them: price, formula or dates. Saving such a price replaces what differs on every variant; the window tells you what that is.
+
+> **Variants you add later don't get these prices by themselves.** The **Variants** column then shows, for example, "7 of 8" instead of "All". Edit the price and save it again, and every variant gets it.
+
+#### Custom fields, storefront and deleting
+
+- **Custom fields** that buyers see in your online store are filled in once, on the product. The others are filled in on each variant.
+- **Storefront** — publish the product, and all its variants are published with it. A variant without a sale price can't be bought, and the Variants tab tells you when there are any.
+- **Deleting** — a product can be deleted with all its variants only while none of them has stock or is on a sale or delivery. Otherwise delete the variants first.
+
+You can also add products with variants from a spreadsheet: see [Importing products with variants](#import-variants).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 #### Services Management
 
 Services are managed from a dedicated **Services** page in the sidebar. The list supports the same search, filter (Category, Measure), import, and export (Excel, CSV or JSON) capabilities as the Products list.
@@ -1108,7 +1294,7 @@ Services are managed from a dedicated **Services** page in the sidebar. The list
 
 Services differ from products in two key ways:
 - They are **not tracked in inventory** — selling a service never reduces stock.
-- They have no **Brand**, **Model**, **Barcode**, **Custom Fields tab**, or **Pricing tab**.
+- They have no **Brand**, **Model**, **Barcode**, **variants**, **Custom Fields tab**, or **Pricing tab**.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -1122,7 +1308,7 @@ Click **Filters** to expand the filter panel and narrow the list by:
 - **Store** — show stock levels for a specific location.
 - **Category, Measure, Brand, Model** — further narrow to specific product groups.
 
-The table shows each product's current quantity, unit of measure, category, brand, and model.
+The table shows each product's current quantity, unit of measure, category, brand, and model. For a [product with variants](#product-variants), each variant has its own row and its own stock.
 
 **Manual stock adjustments:**
 Click the edit icon on any product row to open the adjustment dialog:
