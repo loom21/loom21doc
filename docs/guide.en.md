@@ -389,7 +389,7 @@ The toolbar on a saved order gives you quick access to all payment and document 
 
 **Download** — a dropdown to generate and download PDF documents:
 - **Quote** — available before payment.
-- **Invoice** — available once the order is marked as paid.
+- **Invoice** — available once it is issued, which happens when the order is first sent or paid (see [Invoice numbers](#invoice-numbers)).
 - **Receipt** — available once the order is marked as paid.
 - **Pickup List** — available at any time.
 
@@ -1318,6 +1318,28 @@ Click the edit icon on any product row to open the adjustment dialog:
 This is useful when correcting discrepancies found during a stock count, or recording stock that was damaged or returned.
 
 ![Inventory](https://raw.githubusercontent.com/loom21/loom21doc/main/images/inventory-light.PNG)
+
+<!-- NOT LIVE YET: low-stock alerts (needs LowStockAlerts.sql and the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line, and change "Fill empty prices" to "Fill empty cells" under The Variants tab.
+
+### Low-stock alerts <a id="low-stock-alerts"></a>
+
+loom21 tells you when a product is running out, so you can reorder in time.
+
+**Set the level:** open a product and fill in **Alert me at**. With 5, you hear about it when 5 or fewer are left in **all your stores together**. 0 means when it runs out, and an empty field means no alert. For a [product with variants](#product-variants), each variant has its own **Alert level** in the table on the Variants tab; type one above the table and click **Apply to all** to set them all. To set many products at once, use the `LowStockLevel` column of the products import.
+
+**What you get**, up to an hour after the stock falls to the level:
+- **A notification** in the bell, for users who can see deliveries (Administrator, Warehouse, Purchasing, Accountant).
+- **An email** with the products, their stock and their levels, at most once a day. Turn it off in **Settings → General Settings → Email me about low stock**.
+
+You are told once for each product, and again only after it has been restocked above its level and falls again.
+
+**See the list:** tick **Low stock** under **Filters** on the Inventory page. It also shows products that never had stock. Low products have a warning sign next to their quantity.
+
+- A delivery adds to the stock as soon as you save it, also as a draft. A product already on a delivery may therefore not be reported as low.
+- Services and discontinued products are never reported.
+- This is for you and your team. What shoppers see as "Low stock" in your online store is a separate setting there.
+
+END NOT LIVE YET -->
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
