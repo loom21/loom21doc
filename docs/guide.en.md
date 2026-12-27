@@ -1250,7 +1250,7 @@ The product you started from becomes the first variant, and keeps its stock, sal
 **To rename** an option, change its name and click **Save option names**. To rename a value, double-click it. Invoices you already issued keep the old name.
 
 **The table** has a row for each variant, where you can fill in its **Code**, **Barcode**, **Sale Price**, **Delivery Price** and **Discontinued**:
-- To set the same price on many, type it above the table and click **Apply to all**, or **Fill empty prices** to set only those without one.
+- To set the same price on many, type it above the table and click **Apply to all**, or **Fill empty cells** to set only those without one.
 - Click **Save variants** to save. Changed rows are marked until you do.
 - **Stock** is shown for each store. Change it in [Inventory](#inventory) or with a delivery, like any product's.
 - Click the photo to add photos to a variant. A variant without photos uses the product's.
@@ -1319,8 +1319,6 @@ This is useful when correcting discrepancies found during a stock count, or reco
 
 ![Inventory](https://raw.githubusercontent.com/loom21/loom21doc/main/images/inventory-light.PNG)
 
-<!-- NOT LIVE YET: low-stock alerts (needs LowStockAlerts.sql and the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line, and change "Fill empty prices" to "Fill empty cells" under The Variants tab.
-
 ### Low-stock alerts <a id="low-stock-alerts"></a>
 
 loom21 tells you when a product is running out, so you can reorder in time.
@@ -1338,8 +1336,6 @@ You are told once for each product, and again only after it has been restocked a
 - A delivery adds to the stock as soon as you save it, also as a draft. A product already on a delivery may therefore not be reported as low.
 - Services and discontinued products are never reported.
 - This is for you and your team. What shoppers see as "Low stock" in your online store is a separate setting there.
-
-END NOT LIVE YET -->
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
