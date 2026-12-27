@@ -315,13 +315,13 @@ With **cash on delivery** (наложен платеж) the buyer places the ord
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- NOT LIVE YET: store promo codes (needs PromoCodes.sql and the deploy) and checkout reminders (needs CheckoutReminders.sql and the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line.
-
 ### Promo Codes in Your Store <a id="storefront-promo-codes"></a>
 
 Buyers type a promo code in your online store to get a discount or free delivery. You make the codes in **Online store → Promo codes** (Administrators only): a percentage, a fixed amount before VAT, or free delivery, with an optional minimum order, dates and limit on uses. The discount covers the products, not the delivery, and shows on the invoice. Free allows 3 active codes, paid plans any number. The codes on [payment links](#payment-links) are separate. In detail: the [online store guide](https://github.com/loom21/loom21doc/blob/main/docs/online-store-guide.en.md).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- NOT LIVE YET: checkout reminders (deployed 2026-12-27, switched off: CheckoutReminders:Enabled). Once they are switched on, delete this line and the "END NOT LIVE YET" line.
 
 ### Checkout Reminders <a id="storefront-reminders"></a>
 

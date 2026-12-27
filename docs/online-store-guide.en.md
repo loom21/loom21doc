@@ -39,7 +39,7 @@ How many storefronts you can have depends on your plan:
 | **Send messages to** | Where messages are emailed. Empty = your support email. |
 | **Show brands in the store** | Shows each product's brand and adds a brand filter (Market theme). Off by default. |
 
-<!-- NOT LIVE YET: checkout reminders (needs CheckoutReminders.sql and the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line.
+<!-- NOT LIVE YET: checkout reminders (deployed 2026-12-27, switched off: CheckoutReminders:Enabled). Once they are switched on, delete this line and the "END NOT LIVE YET" line.
 
 ### Checkout reminders (Growth and up)
 
@@ -100,11 +100,7 @@ With the **Market** theme, shoppers can narrow your products by category, price 
 
 Filters appear in a sidebar on computers and behind a **Filters** button on phones. A filtered page has its own address, so shoppers can share it; search engines index only the unfiltered pages. Shoppers can also choose 24 or 48 products per page.
 
-<!-- NOT LIVE YET: store filters on variant options (needs the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line.
-
 **Products with sizes or colours:** name the option exactly like your filter field (for example Size or Colour). Shoppers who filter by M or Green then also find the products that come in M or Green.
-
-END NOT LIVE YET -->
 
 **Quick add:** in Market, a product card has an **Add** button that puts one in the cart without opening the product. It appears on products that have a price above 0 and can be bought now. Products with variants don't have it: the shopper chooses a size or colour on the product page first.
 
@@ -134,8 +130,6 @@ A cash-on-delivery order is confirmed at once: the invoice is issued and the sto
 
 **Prices in sats** appear next to your prices only when the store takes Bitcoin (Lightning or on-chain is ticked) and **Hide bitcoin prices** is off in Settings → General. A card-only store shows no sats anywhere. Hiding sats doesn't stop Bitcoin payments: to refuse Bitcoin, untick Lightning and on-chain.
 
-<!-- NOT LIVE YET: store promo codes (needs PromoCodes.sql and the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line.
-
 ### Promo codes
 
 Buyers type a promo code in the cart to get a discount or free delivery. The codes are under **Online store → Promo codes**; click **New promo code**:
@@ -158,8 +152,6 @@ Buyers type a promo code in the cart to get a discount or free delivery. The cod
 - The Free plan allows 3 active codes; paid plans have no limit.
 - The Buy button has no field for a code.
 - **Forget a buyer's email** (below the list): loom21 doesn't keep the email, only a fingerprint of it for the per-buyer limit. If a buyer asks to be forgotten, clear it here.
-
-END NOT LIVE YET -->
 
 <!-- NOT LIVE YET: couriers (feature/couriers, not merged). Once it is in production, delete this line and the "END NOT LIVE YET" line.
 

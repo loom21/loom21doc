@@ -315,13 +315,13 @@
 
 <p align="right">(<a href="#readme-top">обратно в началото</a>)</p>
 
-<!-- NOT LIVE YET: store promo codes (needs PromoCodes.sql and the deploy) and checkout reminders (needs CheckoutReminders.sql and the deploy). Once it is in production, delete this line and the "END NOT LIVE YET" line.
-
 ### Промо кодове в онлайн магазина <a id="storefront-promo-codes"></a>
 
 Купувачите въвеждат промо код в онлайн магазина ви и получават отстъпка или безплатна доставка. Създавате кодовете в **Онлайн магазин → Промо кодове** (само администратори): процент, фиксирана сума без ДДС или безплатна доставка, по избор с минимална поръчка, дати и ограничение на използванията. Отстъпката важи за продуктите, не за доставката, и се вижда във фактурата. На Free можете да имате 3 активни кода, на платените планове броят не е ограничен. Кодовете на [платежните връзки](#payment-links) са отделни. Подробно: [ръководство за онлайн магазина](https://github.com/loom21/loom21doc/blob/main/docs/online-store-guide.bg.md).
 
 <p align="right">(<a href="#readme-top">обратно в началото</a>)</p>
+
+<!-- NOT LIVE YET: checkout reminders (deployed 2026-12-27, switched off: CheckoutReminders:Enabled). Once they are switched on, delete this line and the "END NOT LIVE YET" line.
 
 ### Напомняния за незавършени поръчки <a id="storefront-reminders"></a>
 
