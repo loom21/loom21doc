@@ -177,6 +177,8 @@ Pick a theme card:
 - **Gallery**: for art and handmade work.
 - **Market**: for shops with many products. Search in the header, your categories as tiles on the front page, filters, product cards with a stock badge, and quick add to cart.
 
+Want your own design? We can build a custom theme for your store, from the Starter plan. [Write to us](https://loom21.com/en/contact).
+
 A private theme made for you appears here too, marked **Private**. **See it live** on a theme card opens a demo store in that theme, so you can browse a full catalogue before you choose.
 
 **Theme settings:**
