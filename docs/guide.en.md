@@ -1,18 +1,6 @@
 <a id="readme-top"></a>
 
-<h3 align="center">Loom21 Docs</h3>
-
-  <p align="center">
-    Track and manage your inventory, invoices, customers, vendors, payments and more.
-    <br />
-    <a href="https://github.com/loom21/loom21doc" target="_blank"><strong>Explore the docs »</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/loom21/loom21doc/issues" target="_blank">Report Bug</a>
-    ·
-    <a href="https://github.com/loom21/loom21doc/issues" target="_blank">Request Feature</a>
-  </p>
-</div>
+Track and manage your inventory, invoices, customers, vendors, payments and more.
 
 <!-- TABLE OF CONTENTS -->
 <details>
@@ -1460,8 +1448,8 @@ Click **Save** to apply any changes.
 <!-- CONTACT -->
 ## Contact
 
-loom21 - [@loom21app](https://x.com/loom21app)
-
-Project Link: [https://github.com/loom21/loom21doc](https://github.com/loom21/loom21doc)
+- X: [@loom21app](https://x.com/loom21app)
+- Telegram community: [t.me/+kcFe6QiEau0yNTVk](https://t.me/+kcFe6QiEau0yNTVk)
+- Contact form: [loom21.com/en/contact](https://loom21.com/en/contact/)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

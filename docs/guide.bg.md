@@ -1,18 +1,6 @@
 <a id="readme-top"></a>
 
-<h3 align="center">Loom21 Документация</h3>
-
-  <p align="center">
-    Следете и управлявайте вашия инвентар, фактури, клиенти, доставчици, плащания и още много.
-    <br />
-    <a href="https://github.com/loom21/loom21doc" target="_blank"><strong>Вижте в GitHub »</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/loom21/loom21doc/issues" target="_blank">Докладвайте грешка</a>
-    ·
-    <a href="https://github.com/loom21/loom21doc/issues" target="_blank">Поискайте функционалност</a>
-  </p>
-</div>
+Следете и управлявайте вашия инвентар, фактури, клиенти, доставчици, плащания и още много.
 
 <!-- TABLE OF CONTENTS -->
 <details>
@@ -1458,8 +1446,6 @@ loom21 ви казва, когато даден продукт е на изче�
 
 - X: [@loom21app](https://x.com/loom21app)
 - Telegram общност: [t.me/+kcFe6QiEau0yNTVk](https://t.me/+kcFe6QiEau0yNTVk)
-- Форма за контакт: [loom21.com/bg/contact](https://loom21.com/bg/contact)
-
-Връзка към проекта: [https://github.com/loom21/loom21doc](https://github.com/loom21/loom21doc)
+- Форма за контакт: [loom21.com/bg/contact](https://loom21.com/bg/contact/)
 
 <p align="right">(<a href="#readme-top">обратно в началото</a>)</p>
